@@ -17,6 +17,4 @@
 
 The system remembers earlier questions while it is running, using a LangGraph checkpointer (`MemorySaver`).
 
-## Example run
 
-See [run_log.txt](run_log.txt).
