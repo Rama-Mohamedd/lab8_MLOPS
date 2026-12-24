@@ -1,8 +1,3 @@
-# MLOps Lab 8: Multi-Agent System with LangGraph
-
-I built a small team of AI agents that answers questions about a music database.
-It runs locally using Ollama.
-
 ## The agents
 
 - **Supervisor**: decides which agent works next.
@@ -21,19 +16,6 @@ It runs locally using Ollama.
 5. If the report is rejected, the Writer fixes it. If it is approved, it is printed.
 
 The system remembers earlier questions while it is running, using a LangGraph checkpointer (`MemorySaver`).
-
-## Database
-
-`Chinook.db` is a ready-made sample SQLite database provided with the lab.
-It has artists, albums, tracks, customers and invoices.
-
-## How to run
-
-```
-ollama pull qwen2.5:3b
-pip install -r requirements.txt
-python agent.py
-```
 
 ## Example run
 
