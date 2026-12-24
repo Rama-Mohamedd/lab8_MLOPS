@@ -1,0 +1,157 @@
+--- Data Report Team (type 'quit' to exit) ---
+
+Question: Who are the top 3 artists by number of tracks?
+
+[Supervisor] next -> Analyst
+
+[Analyst]
+```sql
+SELECT artists.ArtistId, artists.Name AS ArtistName, COUNT(tracks.TrackId) AS TrackCount
+FROM artists
+JOIN albums ON artists.ArtistId = albums.ArtistId
+JOIN tracks ON albums.AlbumId = tracks.AlbumId
+GROUP BY artists.ArtistId
+ORDER BY TrackCount DESC
+LIMIT 3
+```
+Result:
+ArtistId | ArtistName | TrackCount
+90 | Iron Maiden | 213
+150 | U2 | 135
+22 | Led Zeppelin | 114
+
+[Supervisor] next -> Writer
+
+Use this data? (yes, or say what is wrong): yes
+
+[Writer]
+Title: Top 3 Artists by Number of Tracks
+
+Iron Maiden, with a total of 213 tracks, is the top artist. U2 follows with 135 tracks. Led Zeppelin completes the top 3 with 114 tracks.
+
+[Supervisor] next -> Reviewer
+
+[Reviewer]
+APPROVED: All 3 extracted claims match the data.
+
+[Supervisor] next -> FINISH
+
+=== FINAL REPORT ===
+Title: Top 3 Artists by Number of Tracks
+
+Iron Maiden, with a total of 213 tracks, is the top artist. U2 follows with 135 tracks. Led Zeppelin completes the top 3 with 114 tracks.
+
+Question: And which 3 genres have the most tracks?
+
+[Supervisor] next -> Analyst
+
+[Analyst]
+```sql
+SELECT genres.GenreId, genres.Name AS GenreName, COUNT(tracks.TrackId) AS TrackCount
+FROM genres
+JOIN tracks ON genres.GenreId = tracks.GenreId
+GROUP BY genres.GenreId
+ORDER BY TrackCount DESC
+LIMIT 3
+```
+Result:
+GenreId | GenreName | TrackCount
+1 | Rock | 1297
+7 | Latin | 579
+3 | Metal | 374
+
+[Supervisor] next -> Writer
+
+Use this data? (yes, or say what is wrong): yes
+
+[Writer]
+Title: Top 3 Genres by Track Count
+
+From the provided data, the Rock genre with GenreId 1 has the highest number of tracks with 1297, followed by the Metal genre with GenreId 3 at 374 tracks. The Latin genre with GenreId 7 has the lowest number of tracks at 579.
+
+[Supervisor] next -> Reviewer
+
+[Reviewer]
+REJECTED: Mention them in this order: Rock, Latin, Metal.
+
+[Supervisor] next -> Writer
+
+[Writer]
+Title: Top 3 Genres by Track Count
+
+From the provided data, the Rock genre with GenreId 1 has the highest number of tracks with 1297, followed by the Latin genre with GenreId 7 at 579 tracks. The Metal genre with GenreId 3 has 374 tracks.
+
+[Supervisor] next -> Reviewer
+
+[Reviewer]
+APPROVED: All 3 extracted claims match the data.
+
+[Supervisor] next -> FINISH
+
+=== FINAL REPORT ===
+Title: Top 3 Genres by Track Count
+
+From the provided data, the Rock genre with GenreId 1 has the highest number of tracks with 1297, followed by the Latin genre with GenreId 7 at 579 tracks. The Metal genre with GenreId 3 has 374 tracks.
+
+Question: Which 3 customers spent the most money?
+
+[Supervisor] next -> Analyst
+
+[Analyst]
+```sql
+SELECT customers.CustomerId, customers.FirstName, customers.LastName, SUM(invoice_items.Quantity * invoice_items.UnitPrice) AS TotalSpent
+FROM customers
+JOIN invoices ON customers.CustomerId = invoices.CustomerId
+JOIN invoice_items ON invoices.InvoiceId = invoice_items.InvoiceId
+GROUP BY customers.CustomerId
+ORDER BY TotalSpent DESC
+LIMIT 3
+```
+Result:
+CustomerId | FirstName | LastName | TotalSpent
+6 | Helena | Holý | 49.62
+26 | Richard | Cunningham | 47.62
+57 | Luis | Rojas | 46.62
+
+[Supervisor] next -> Writer
+
+Use this data? (yes, or say what is wrong): Show the first and last name together in one column
+
+[Analyst]
+```sql
+SELECT customers.FirstName || ' ' || customers.LastName AS FullName, SUM(invoice_items.Quantity * invoice_items.UnitPrice) AS TotalSpent
+FROM customers
+JOIN invoices ON customers.CustomerId = invoices.CustomerId
+JOIN invoice_items ON invoices.InvoiceId = invoice_items.InvoiceId
+GROUP BY customers.CustomerId
+ORDER BY TotalSpent DESC
+LIMIT 3
+```
+Result:
+FullName | TotalSpent
+Helena Holý | 49.62
+Richard Cunningham | 47.62
+Luis Rojas | 46.62
+
+[Supervisor] next -> Writer
+
+Use this data? (yes, or say what is wrong): yes
+
+[Writer]
+Title: Top 3 Customers by Total Spent
+
+Among the customers listed, Helena Holý spent the most with a total of 49.62, followed by Richard Cunningham at 47.62, and then Luis Rojas at 46.62.
+
+[Supervisor] next -> Reviewer
+
+[Reviewer]
+APPROVED: All 3 extracted claims match the data.
+
+[Supervisor] next -> FINISH
+
+=== FINAL REPORT ===
+Title: Top 3 Customers by Total Spent
+
+Among the customers listed, Helena Holý spent the most with a total of 49.62, followed by Richard Cunningham at 47.62, and then Luis Rojas at 46.62.
+
+Question: quit

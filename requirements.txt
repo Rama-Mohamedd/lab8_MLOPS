@@ -1,0 +1,4 @@
+langchain-core>=1,<2
+langchain-ollama
+langgraph>=1,<2
+pydantic>=2
